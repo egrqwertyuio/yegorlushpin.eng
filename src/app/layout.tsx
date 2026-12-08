@@ -12,6 +12,7 @@ const Dither = dynamic(() => import('@/components/Dither'), {
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://yegorlushpin.vercel.app'),
   title: `${siteConfig.name} | ${siteConfig.title}`,
   description: siteConfig.description,
   keywords: ['Electrical Engineer', 'Embedded Systems', 'PCB Design', 'IoT', 'Firmware', 'Hardware'],
