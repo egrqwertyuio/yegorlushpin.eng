@@ -179,6 +179,7 @@ export default function Testimonials() {
       relationship: (form.elements.namedItem('relationship') as HTMLSelectElement).value,
       rating,
       comment: (form.elements.namedItem('comment') as HTMLTextAreaElement).value.trim(),
+      improvement: (form.elements.namedItem('improvement') as HTMLTextAreaElement).value.trim(),
     }
     setStatus('loading'); setErrorMsg('')
     try {
@@ -194,7 +195,7 @@ export default function Testimonials() {
   const hasTestimonials = testimonialsData.length > 0
 
   return (
-    <section id="testimonials" className="py-20 relative" ref={ref}>
+    <section id="feedback" className="py-20 relative" ref={ref}>
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -205,11 +206,11 @@ export default function Testimonials() {
           className="text-center mb-16"
         >
           <span className="font-mono text-cyber-yellow text-sm tracking-widest">
-            // From People I&apos;ve Worked With
+            // Feedback From People I&apos;ve Worked With
           </span>
-          <h2 className="section-heading mt-4">Testimonials</h2>
+          <h2 className="section-heading mt-4">Feedback &amp; Reviews</h2>
           <p className="text-gray-400 max-w-2xl mx-auto mt-4">
-            Have we worked together? I&apos;d love to hear your feedback.
+            Have we worked together? Leave a review, and tell me what I could do better.
           </p>
         </motion.div>
 
@@ -250,14 +251,14 @@ export default function Testimonials() {
                 <button
                   onClick={() => cardSwapRef.current?.prev()}
                   className="w-9 h-9 flex items-center justify-center border border-cyber-yellow/30 text-cyber-yellow hover:bg-cyber-yellow/10 hover:border-cyber-yellow transition-colors"
-                  aria-label="Previous testimonial"
+                  aria-label="Previous review"
                 >
                   <ChevronLeft size={18} />
                 </button>
                 <button
                   onClick={() => cardSwapRef.current?.next()}
                   className="w-9 h-9 flex items-center justify-center border border-cyber-yellow/30 text-cyber-yellow hover:bg-cyber-yellow/10 hover:border-cyber-yellow transition-colors"
-                  aria-label="Next testimonial"
+                  aria-label="Next review"
                 >
                   <ChevronRight size={18} />
                 </button>
@@ -277,7 +278,7 @@ export default function Testimonials() {
             className="w-full cyber-card p-4 flex items-center justify-between text-cyber-yellow hover:bg-cyber-yellow/5 transition-colors"
           >
             <span className="font-mono text-sm tracking-widest">
-              {formOpen ? 'Close' : 'Leave a Review'}
+              {formOpen ? 'Close' : 'Leave Feedback'}
             </span>
             {formOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
           </button>
@@ -297,7 +298,7 @@ export default function Testimonials() {
                     <div className="flex flex-col items-center gap-3 py-8 text-center">
                       <CheckCircle className="text-cyber-yellow" size={40} />
                       <p className="text-white font-medium">Thanks for your feedback!</p>
-                      <p className="text-gray-400 text-sm">I&apos;ll review it and add it to the page shortly.</p>
+                      <p className="text-gray-400 text-sm">I&apos;ll read it and add your review to the page shortly. Anything you wrote under improvements stays private.</p>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-5">
@@ -317,8 +318,12 @@ export default function Testimonials() {
                         <StarRating value={rating} onChange={setRating} />
                       </div>
                       <div>
-                        <label className="block font-mono text-xs tracking-widest text-gray-400 mb-2">Comment</label>
+                        <label className="block font-mono text-xs tracking-widest text-gray-400 mb-2">Review</label>
                         <textarea name="comment" required maxLength={500} rows={4} placeholder="What was it like working with Yegor?" className="w-full bg-cyber-bg border border-cyber-yellow/20 text-white px-4 py-2 font-mono text-sm focus:outline-none focus:border-cyber-yellow/60 placeholder:text-gray-600 resize-none" />
+                      </div>
+                      <div>
+                        <label className="block font-mono text-xs tracking-widest text-gray-400 mb-2">What Could I Improve? (optional, private)</label>
+                        <textarea name="improvement" maxLength={500} rows={3} placeholder="Only I will see this. It will not be published." className="w-full bg-cyber-bg border border-cyber-yellow/20 text-white px-4 py-2 font-mono text-sm focus:outline-none focus:border-cyber-yellow/60 placeholder:text-gray-600 resize-none" />
                       </div>
                       {errorMsg && <p className="text-red-400 text-xs font-mono">{errorMsg}</p>}
                       <button type="submit" disabled={status === 'loading'} className="flex items-center gap-2 bg-cyber-yellow/10 border border-cyber-yellow/40 text-cyber-yellow px-6 py-2 font-mono text-sm tracking-widest hover:bg-cyber-yellow/20 transition-colors disabled:opacity-50">
