@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Target, User, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, Target, User, AlertTriangle, Search } from 'lucide-react'
 import { projectsData } from '@/lib/data'
 import ProjectGallery from '@/components/ProjectGallery'
 
@@ -23,12 +23,16 @@ function StageBody({
   deliverables,
   role,
   roleDetails,
+  findings,
   issues,
+  issuesLabel,
 }: {
   deliverables: string[]
   role: string
   roleDetails?: string[]
+  findings?: string[]
   issues: IssueRow[]
+  issuesLabel?: string
 }) {
   return (
     <div className="space-y-8">
@@ -59,17 +63,33 @@ function StageBody({
         )}
       </div>
 
-      <div>
-        <SectionHeader icon={AlertTriangle} label="Issues I Overcame" />
-        <div className="space-y-3">
-          {issues.map((row, i) => (
-            <div key={i} className="cyber-card p-4 border-cyber-orange/30">
-              <p className="text-white text-sm font-medium mb-1">{row.issue}</p>
-              <p className="text-gray-400 text-sm leading-relaxed">{row.fix}</p>
-            </div>
-          ))}
+      {findings && findings.length > 0 && (
+        <div>
+          <SectionHeader icon={Search} label="What I Found" />
+          <ul className="space-y-2">
+            {findings.map((item, i) => (
+              <li key={i} className="flex items-start gap-3 text-sm text-gray-300">
+                <span className="w-1.5 h-1.5 bg-cyber-yellow rounded-full flex-shrink-0 mt-1.5" />
+                <span className="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      )}
+
+      {issues.length > 0 && (
+        <div>
+          <SectionHeader icon={AlertTriangle} label={issuesLabel ?? 'Issues I Overcame'} />
+          <div className="space-y-3">
+            {issues.map((row, i) => (
+              <div key={i} className="cyber-card p-4 border-cyber-orange/30">
+                <p className="text-white text-sm font-medium mb-1">{row.issue}</p>
+                <p className="text-gray-400 text-sm leading-relaxed">{row.fix}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -173,7 +193,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                   deliverables={stage.deliverables}
                   role={stage.role}
                   roleDetails={(stage as { roleDetails?: string[] }).roleDetails}
+                  findings={(stage as { findings?: string[] }).findings}
                   issues={stage.issues}
+                  issuesLabel={(stage as { issuesLabel?: string }).issuesLabel}
                 />
 
                 {i < project.stages!.length - 1 && (

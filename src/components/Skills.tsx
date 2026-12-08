@@ -75,7 +75,7 @@ export default function Skills() {
           transition={{ duration: 0.3 }}
           className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto"
         >
-          {activeData.slice(0, 6).map((skill, index) => (
+          {activeData.map((skill, index) => (
             <motion.div
               key={skill.name}
               initial={{ opacity: 0, y: 20 }}
