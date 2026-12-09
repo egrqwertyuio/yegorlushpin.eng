@@ -71,7 +71,7 @@ Edit `src/lib/data.ts` to update:
 Place your images in the `public/images/` directory:
 - Profile photo: `public/images/profile.jpg`
 - Project thumbnails: `public/images/projects/`
-- Resume: `public/resume.pdf`
+- Resume: `public/YegorLushpinResume26-27.pdf`
 
 ## Project Structure
 
@@ -80,7 +80,7 @@ yegorlushpin.eng/
 ├── public/
 │   ├── images/
 │   │   └── projects/
-│   └── resume.pdf
+│   └── YegorLushpinResume26-27.pdf
 ├── src/
 │   ├── app/
 │   │   ├── globals.css

@@ -15,7 +15,7 @@ export const siteConfig = {
     github: "https://github.com/egrqwertyuio",
     twitter: "",
   },
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/YegorLushpinResume26-27.pdf",
 };
 
 export const aboutData = {
@@ -40,13 +40,11 @@ export const aboutData = {
       degree: "B.S. in Electrical Engineering",
       school: "University of Cincinnati",
       year: "Expected May 2030",
-      description: "GPA: 2.91",
     },
     {
       degree: "High School Diploma, Summa Cum Laude",
       school: "Campbell County High School, Alexandria, KY",
       year: "Jun 2025",
-      description: "GPA: 4.00",
     },
   ],
   certifications: [

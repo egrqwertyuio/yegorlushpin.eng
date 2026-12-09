@@ -126,7 +126,7 @@ export default function Experience() {
           className="mt-16 text-center"
         >
           <motion.a
-            href="/resume.pdf"
+            href="/YegorLushpinResume26-27.pdf"
             className="inline-flex items-center gap-2 px-8 py-4 border border-cyber-yellow text-cyber-yellow font-mono tracking-wider hover:bg-cyber-yellow/10 transition-all duration-300"
             style={{
               clipPath: 'polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px)',
